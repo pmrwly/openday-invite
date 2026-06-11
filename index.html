@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>淘天集团 阿里星 & T-STAR 技术 Openday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 16px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-text {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title .icon {
+            font-size: 20px;
+        }
+
+        .intro-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-date {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            margin-right: 14px;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .schedule-info {
+            flex: 1;
+        }
+
+        .schedule-city {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .schedule-location {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .highlight-list {
+            list-style: none;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .highlight-item:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-num {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            margin-right: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .highlight-text {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .highlight-text strong {
+            color: #667eea;
+        }
+
+        .benefit-box {
+            background: linear-gradient(135deg, #f6f9fc, #e8f4f8);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .benefit-tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .benefit-tag {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+        }
+
+        .benefit-note {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .cta-button:active {
+            transform: scale(0.97);
+        }
+
+        .footer-info {
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .footer-info .name {
+            font-weight: 600;
+            color: white;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 16px 0;
+            border-radius: 2px;
+        }
+
+        .tech-fair-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-text">TAOBAO & T-MALL GROUP</div>
+            <div class="title">阿里星 & T-STAR<br>技术 Openday</div>
+            <div class="subtitle">诚邀优秀高校同学，与淘天技术团队深度交流<br>提前锁定面试机会</div>
+        </div>
+
+        <!-- 活动介绍 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon"></span> 活动介绍
+            </div>
+            <p class="intro-text">
+                本次活动邀请各高校优秀同学来到现场，与相关领域团队进行<strong>深度交流</strong>。你将全面了解业务和培养模式，与感兴趣的团队<strong>零距离沟通</strong>，提前锁定对应面试机会。
+            </p>
+        </div>
+
+        <!-- 活动时间 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📅</span> 活动时间
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-date">7月21日</div>
+                <div class="schedule-info">
+                    <div class="schedule-city">🏙️ 杭州场</div>
+                    <div class="schedule-location">阿里巴巴西溪园区A区</div>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-date">7月23日</div>
+                <div class="schedule-info">
+                    <div class="schedule-city">🏙️ 北京场</div>
+                    <div class="schedule-location">阿里巴巴朝阳科技园B区</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 活动亮点 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">✨</span> 活动亮点
+                <span class="tech-fair-badge">技术节联合举办</span>
+            </div>
+            <ul class="highlight-list">
+                <li class="highlight-item">
+                    <div class="highlight-num">1</div>
+                    <div class="highlight-text"><strong>深度 Office Tour</strong>，感受淘天硬核技术实力</div>
+                </li>
+                <li class="highlight-item">
+                    <div class="highlight-num">2</div>
+                    <div class="highlight-text">与技术面试官、师兄师姐<strong>深度交流</strong>，选择最适配的团队<br><span style="color:#999;font-size:12px;">20+ 技术团队现场展示明星项目，硬核技术拉满</span></div>
+                </li>
+                <li class="highlight-item">
+                    <div class="highlight-num">3</div>
+                    <div class="highlight-text">了解 <strong>T-Star Lab</strong> 人才计划最核心的招聘 & 培养信息</div>
+                </li>
+                <li class="highlight-item">
+                    <div class="highlight-num">4</div>
+                    <div class="highlight-text">有机会<strong>线下直接面试</strong>，流程加速保障，超前一步拿意向书<br><span style="color:#999;font-size:12px;">若无合适机会，也将定向推荐到秋招岗位，直通秋招终面</span></div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 福利 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🎁</span> 报名福利
+            </div>
+            <div class="benefit-box">
+                <div class="benefit-tags">
+                    <span class="benefit-tag">✈️ 费用全包</span>
+                    <span class="benefit-tag">🏨 吃住不愁</span>
+                    <span class="benefit-tag"> 交通无忧</span>
+                </div>
+                <div class="benefit-note">* 原则上该福利为异地参与同学享有，具体规则待报名后通知</div>
+            </div>
+        </div>
+
+        <!-- 报名按钮 -->
+        <a href="https://survey.taobao.com/apps/zhiliao/3Q8ApJnDs" class="cta-button">
+            🚀 立即报名
+        </a>
+
+        <!-- 底部信息 -->
+        <div class="footer-info">
+            <div class="divider"></div>
+            <p>内推人：<span class="name">蘭兮</span></p>
+            <p style="margin-top:8px;font-size:12px;">无论评估结果如何，都有机会进入<br>淘天集团顶尖人才提前招聘计划</p>
+        </div>
+    </div>
+</body>
+</html>
