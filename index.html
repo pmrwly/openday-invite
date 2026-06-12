@@ -201,7 +201,7 @@
             display: block;
             width: 100%;
             padding: 18px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #FF6B35, #F7931E, #FF416C);
             color: white;
             text-align: center;
             text-decoration: none;
@@ -209,8 +209,14 @@
             font-size: 17px;
             font-weight: 700;
             margin-bottom: 16px;
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 30px rgba(255, 65, 108, 0.5);
             transition: transform 0.2s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(255, 65, 108, 0.5); }
+            50% { box-shadow: 0 8px 40px rgba(255, 65, 108, 0.8); }
         }
 
         .cta-button:active {
@@ -338,7 +344,7 @@
         <!-- 底部信息 -->
         <div class="footer-info">
             <div class="divider"></div>
-            <p>内推人：<span class="name">蘭兮</span></p>
+            <p>内推人：<span class="name">兰兮</span></p>
             <p style="margin-top:8px;font-size:12px;">无论评估结果如何，都有机会进入<br>淘天集团顶尖人才提前招聘计划</p>
         </div>
     </div>
